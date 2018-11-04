@@ -1,10 +1,10 @@
 # 1. Wallet Library
 
-## *brahmaos.app.WalletManager*
+## *1.1 brahmaos.app.WalletManager*
 
 **WalletManager** can create, backup, and manage your bitcoin and ethereum wallets.
 
-### **Public Methods**
+### **1.1.1 Public Methods**
 
 - **createWallet**    
 Create wallet for every chain path supported by brahma os.
@@ -164,13 +164,11 @@ To decrypt the given mnemonics.
 
 # 2. Account Library
 
-------
-
 # 3. DSN Library
 
-## *brahmaos.app.DSNManager*
+## *3.1 brahmaos.app.DSNManager*
 
-### **Public Methods**
+### **3.1.1 Public Methods**
 
 - **addFile**
 
