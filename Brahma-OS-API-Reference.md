@@ -178,7 +178,7 @@ client call the function to add file to DSN，callback to client when scuess, fa
 |:-------:|:-------:|:-------:|
 | path | String | (Required) Absolute path of file that will be stored to DSN. |
 | password | String | (Option) Password for encrypt the file. Do not encrypt if null.|
-| AddFileCallbackListener | AddFileCallbackListener | callback to client when scuess,faliure and other status |
+| AddFileCallbackListener | AddFileCallbackListener | callback to client when scuess,faliure, process and other status |
 
 ##### **AddFileCallbackListener** #####
 
