@@ -170,7 +170,7 @@ To decrypt the given mnemonics.
 
 ### **3.1.1 Public Methods**
 
-- **addFile**
+#### **addFile** ####
 
 client call the function to add file to DSN，callback to client when scuess, faliure and other status。
 
@@ -180,7 +180,7 @@ client call the function to add file to DSN，callback to client when scuess, fa
 | password | String | (Option) Password for encrypt the file. Do not encrypt if null.|
 | AddFileCallbackListener | AddFileCallbackListener | callback to client when scuess,faliure and other status |
 
-  - *AddFileCallbackListener*
+##### **AddFileCallbackListener** #####
 
     - **onUploadProcess**
 
