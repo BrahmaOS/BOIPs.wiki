@@ -53,7 +53,7 @@ Update the wallet's name.
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in WalletManager. |
 
-- **updateWalletAvatarForAddress**    
+* * updateWalletAvatarForAddress   
 Update the wallet's avatar.
 
 | Param | Type | Description |
