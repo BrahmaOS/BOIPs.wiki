@@ -288,7 +288,7 @@ callback DSNMateObjectData to client when get file mateobject from smart constar
 |:-------:|:-------:|:-------:|
 | mateObjectData | DSNMateObjectData | callback DSNMateObjectData to client  |
 
-######onCallbackCompleted
+###### onCallbackCompleted
 
 callback status to client when success or failure。
 
