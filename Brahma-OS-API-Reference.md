@@ -182,7 +182,7 @@ client call the function to add file to DSN，callback to client when scuess, fa
 
 ##### **AddFileCallbackListener** #####
 
-- **onUploadProcess**
+- *onUploadProcess*
 
 callback  rate of progress to client when upload file 。​
 
@@ -191,7 +191,7 @@ callback  rate of progress to client when upload file 。​
 | filesize | long | the file size .unit is byte. |
 | uploadsize | long | file has upload size.unit is byte.|
 
-- **onCompleted**
+- *onCompleted*
 
 callback to client when upload file has complete.
 
@@ -199,7 +199,7 @@ callback to client when upload file has complete.
 |:-------:|:-------:|:-------:|
 | status | String | if file has upload to smart contract,callback to client|
 
-- **OnError**
+- *OnError*
 
 callback to client when upload file occur error。
 
@@ -207,7 +207,7 @@ callback to client when upload file occur error。
 |:-------:|:-------:|:-------:|
 | status | String | an error occurred when upload file to smart contract.callback to client |
 
-- **onNext**
+- *onNext*
 
 callback to client when upload file occur some information.
 
@@ -215,7 +215,7 @@ callback to client when upload file occur some information.
 |:-------:|:-------:|:-------:|
 | status | String | callback to client when upload file to smart contract  |
 
-- **onCallbackCompleted**
+- *onCallbackCompleted*
 
 callback status to client when success or failure。
 
@@ -234,7 +234,7 @@ callback status to client when success or failure。
 
 ##### **GetFileCallbackListener** #####
 
-- **onUploadProcess**
+- *onUploadProcess*
 
 callback  rate of progress to client when upload file 。
 
@@ -243,7 +243,7 @@ callback  rate of progress to client when upload file 。
 | filesize | long | the file size .unit is byte. |
 | uploadsize | long | file has upload size.unit is byte.|
 
-- **onCallbackCompleted**
+- *onCallbackCompleted*
 
 callback status to client when success or failure。
 
@@ -264,7 +264,7 @@ Load the list of files under the default account.
 
 ###### **ListFileCallbackListener** ######
 
-- **onCompleted**
+- *onCompleted*
 
 callback to client when get file metaobject from smart constarts 。
 
@@ -272,7 +272,7 @@ callback to client when get file metaobject from smart constarts 。
 |:-------:|:-------:|:-------:|
 | status | String | callback to client when get file metaobject from smart constarts|
 
-- **OnError**
+- *OnError*
 
 callback error information to client when get file metaobject from smart constarts。
 
@@ -280,7 +280,7 @@ callback error information to client when get file metaobject from smart constar
 |:-------:|:-------:|:-------:|
 | status | String | an error occurred when upload file to smart contract.callback to client |
 
-- **onNext**
+- *onNext*
 
 callback DSNMateObjectData to client when get file mateobject from smart constarts
 
@@ -288,7 +288,7 @@ callback DSNMateObjectData to client when get file mateobject from smart constar
 |:-------:|:-------:|:-------:|
 | mateObjectData | DSNMateObjectData | callback DSNMateObjectData to client  |
 
-- **onCallbackCompleted**
+- *onCallbackCompleted*
 
 callback status to client when success or failure。
 
