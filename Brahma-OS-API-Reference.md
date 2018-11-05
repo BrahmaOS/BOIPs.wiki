@@ -6,7 +6,8 @@
 
 ### **1.1.1 Public Methods**
 
-- **createWallet**    
+#### **createWallet**
+ 
 Create wallet for every chain path supported by brahma os.
 
 | Param | Type | Description |
@@ -18,7 +19,8 @@ Create wallet for every chain path supported by brahma os.
 |:-------:|:-------:|:------:|
 ||List<`WalletData`>|The List of Ethereum wallet information created for each chain path supported by brahma os. |
 
-- **createEthereumWallet**    
+#### **createEthereumWallet**
+  
 Create ethereum wallet with name and password.
 
 | Param | Type | Description |
@@ -30,7 +32,8 @@ Create ethereum wallet with name and password.
 |:-------:|:-------:|:------:|
 ||WalletData|Information about the created Ethereum wallet. |
 
-- **deleteWalletByAddress**    
+#### **deleteWalletByAddress**
+
 Delete wallet with wallet address.
 
 | Param | Type | Description |
@@ -41,7 +44,8 @@ Delete wallet with wallet address.
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in `WalletManager`. |
 
-- **updateWalletNameForAddress**    
+#### **updateWalletNameForAddress**
+
 Update the wallet's name.
 
 | Param | Type | Description |
@@ -53,7 +57,8 @@ Update the wallet's name.
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in WalletManager. |
 
-* * updateWalletAvatarForAddress   
+#### **updateWalletAvatarForAddress**
+
 Update the wallet's avatar.
 
 | Param | Type | Description |
@@ -65,7 +70,8 @@ Update the wallet's avatar.
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in WalletManager. |
 
-- **updateEthereumWalletPassword**    
+#### **updateEthereumWalletPassword**
+ 
 Update the Ethereum wallet's password.
 
 | Param | Type | Description |
@@ -78,7 +84,8 @@ Update the Ethereum wallet's password.
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in `WalletManager`. |
 
-- **importEthereumWallet**    
+#### **importEthereumWallet**
+
 Import Ethereum wallet by private key or mnemonics or keyStore string.
 
 | Param | Type | Description |
@@ -92,7 +99,8 @@ Import Ethereum wallet by private key or mnemonics or keyStore string.
 |:-------:|:-------:|:------:|
 ||WalletData|Information about the imported Ethereum wallet. |
 
-- **getEthereumAccountBalanceByAddress**    
+#### **getEthereumAccountBalanceByAddress**
+
 Get blance of the Ethereum wallet.
 
 | Param | Type | Description |
@@ -104,7 +112,8 @@ Get blance of the Ethereum wallet.
 |:-------:|:-------:|:------:|
 ||void||
 
-- **getAllWallets**    
+#### **getAllWallets**
+
 Get the imformations list of all wallets which have been created or imported.
 
 | Param | Type | Description |
@@ -115,7 +124,8 @@ Get the imformations list of all wallets which have been created or imported.
 |:-------:|:-------:|:------:|
 ||List<`WalletData`>|The imformations list of all wallets which have been created or imported. |
 
-- **getWalletsForChainType**    
+#### **getWalletsForChainType**
+
 Get the imformations list of given chain type wallets which have been created or imported.
 
 | Param | Type | Description |
@@ -126,7 +136,8 @@ Get the imformations list of given chain type wallets which have been created or
 |:-------:|:-------:|:------:|
 ||List<`WalletData`>|The imformations list of given chain type wallets which have been created or imported. |
 
-- **setEthereumNetworkUrl**    
+#### **setEthereumNetworkUrl**
+
 Set the Url used to get blance of ethereum wallet.
 
 | Param | Type | Description |
@@ -137,7 +148,8 @@ Set the Url used to get blance of ethereum wallet.
 |:-------:|:-------:|:------:|
 | |void| |
 
-- **decryptMnemonics**    
+#### **decryptMnemonics**
+
 To decrypt the given mnemonics.
 
 | Param | Type | Description |
@@ -149,7 +161,8 @@ To decrypt the given mnemonics.
 |:-------:|:-------:|:------:|
 | | String | String of decrypted mnemonics. |
 
-- **decryptPrivateKey**    
+#### **decryptPrivateKey**
+
 To decrypt the given mnemonics.
 
 | Param | Type | Description |
