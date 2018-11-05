@@ -172,13 +172,13 @@ To decrypt the given mnemonics.
 
 - **addFile**
 
-添加/上传文件至 DSN，并且在成功或失败上传的情况下能够回调至调用方。
+client call the function to add file to DSN，callback to client when scuess, faliure and other status。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | path | String | (Required) Absolute path of file that will be stored to DSN. |
 | password | String | (Option) Password for encrypt the file. Do not encrypt if null.|
-| AddFileCallbackListener | AddFileCallbackListener | (Option) 在调用成功、失败、进度时能够回调调用方 |
+| AddFileCallbackListener | AddFileCallbackListener | callback to client when scuess,faliure and other status |
 
   - *AddFileCallbackListener*
 
@@ -230,7 +230,7 @@ callback status to client when success or failure。
 |:-------:|:-------:|:-------:|
 | cid | String | (Required) CID of file that will be restored from DSN. |
 | password | String | (Option) Password for decrypt the file. Do not decrypt if null. |
-| GetFileCallbackListener | Callback | (Option) 在调用成功、失败、进度时能够回调调用方 |
+| GetFileCallbackListener | Callback | callback to client when scuess,falure,process and other status |
 
   - *GetFileCallbackListener*
 
@@ -253,14 +253,14 @@ callback status to client when success or failure。
 
 - **listFiles**
 
-加载指定 CID 的目录下的文件和目录列表，不需要递归。
+Load the list of files under the default account.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | cid | String | (Required) CID of directory that will be loaded from blockchain. |
-| page | Integer | (Option) 分页加载的页号，缺省为 0 |
-| count | Integer | (Option) 分页加载每次加载的 文件/目录 数，缺省为 20 |
-| ListFileCallbackListener |Callback| 返回从智能合约中获得的相关账户下文件信息列表 |
+| page | Integer | (Option) Paging loading's page number,the default is 0 |
+| count | Integer | (Option) paging loading's file number, the default is 20 |
+| ListFileCallbackListener |Callback| callback to client when get file metaobject from smart constarts |
 
   - *ListFileCallbackListener*
 
