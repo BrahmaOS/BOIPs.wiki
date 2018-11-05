@@ -191,7 +191,7 @@ callback  rate of progress to client when upload file 。​
 | filesize | long | the file size .unit is byte. |
 | uploadsize | long | file has upload size.unit is byte.|
 
-#####onCompleted#####
+   - onCompleted
 
 callback to client when upload file has complete.
 
