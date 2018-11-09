@@ -8,7 +8,8 @@
 
 #### **createWallet**
  
-Create wallet for every chain path supported by brahma os.
+Create wallet for every chain path supported by brahma os. In this way, we will save keyStore and the encrypted mnemonics.    
+This function better call in new Thread.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -21,7 +22,8 @@ Create wallet for every chain path supported by brahma os.
 
 #### **createEthereumWallet**
   
-Create ethereum wallet with name and password.
+Create ethereum wallet with name and password. In this way, we will save keyStore and the encrypted mnemonics.    
+This function better call in new Thread.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -34,11 +36,11 @@ Create ethereum wallet with name and password.
 
 #### **deleteWalletByAddress**
 
-Delete wallet with wallet address.
+Delete wallet with wallet address if it exists on the phone.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| address | String | Address of the wallet which wants to be deleted. |
+| address | String | Address of the wallet which wants to be deleted from the phone. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -72,13 +74,14 @@ Update the wallet's avatar.
 
 #### **updateEthereumWalletPassword**
  
-Update the Ethereum wallet's password.
+Update the Ethereum wallet's password.    
+This function better call in new Thread.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | address | String | Address of the wallet which wants to be updated. |
 | oldPassword | String | Old password used to verify the wallet. |
-| newPassword | String | String of new password to update keyStore. |
+| newPassword | String | New password used to regenerate the wallet's keyStore. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -86,31 +89,19 @@ Update the Ethereum wallet's password.
 
 #### **importEthereumWallet**
 
-Import Ethereum wallet by private key or mnemonics or keyStore string.
+Import Ethereum wallet by private key or mnemonics or keyStore string. In this way, we will save keyStore string.    
+This function better call in new Thread.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | name | String | Wallet name. |
 | password | String | Password to generate ethereum keyStore. |
 | data | String | Private key or mnemonics or keyStore string to generate wallet. |
-| dataType | String | String of import type defined in `WalletManager`, such as `IMPORT_BY_PRIVATE_KEY, IMPORT_BY_MNEMONICS, IMPORT_BY_KEYSTORE`. |
+| dataType | int | Point the way to import ethereume wallet,  defined in `WalletManager`, such as `IMPORT_BY_PRIVATE_KEY, IMPORT_BY_MNEMONICS, IMPORT_BY_KEYSTORE`. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 ||WalletData|Information about the imported Ethereum wallet. |
-
-#### **getEthereumAccountBalanceByAddress**
-
-Get blance of the Ethereum wallet.
-
-| Param | Type | Description |
-|:-------:|:-------:|:-------:|
-| address | String | The address of one Ethereum wallet. |
-| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
-
-| Return | Type | Description |
-|:-------:|:-------:|:------:|
-||void||
 
 #### **getAllWallets**
 
@@ -122,7 +113,7 @@ Get the imformations list of all wallets which have been created or imported.
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
-||List<`WalletData`>|The imformations list of all wallets which have been created or imported. |
+||List<`WalletData`>|The imformations list of all wallets which have been created or imported.|
 
 #### **getWalletsForChainType**
 
@@ -134,19 +125,105 @@ Get the imformations list of given chain type wallets which have been created or
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
-||List<`WalletData`>|The imformations list of given chain type wallets which have been created or imported. |
+||List<`WalletData`>|The imformations list of given chain type wallets which have been created or imported. Maybe null if wallets with this chain type do not exist now. |
 
-#### **setEthereumNetworkUrl**
+#### **getWalletDataByAddress**
 
-Set the Url used to get blance of ethereum wallet.
+Get the wallet's imformation by the wallet's address.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| networkUrl | String  | String of the network Url. |
+| address | String | String of the wallet's address.|
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| `WalletData`| The information object of the found wallet., Maybe null if not exits.|
+
+#### **getEthereumBalanceByAddress**
+**`public void getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+
+Get blance of the ethereum wallet from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | The ETH account address of one ethereum wallet exist on the phone. |
+| tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
+| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | |void| |
+
+#### **getEthereumBalanceByAddress**
+**`public void getEthereumBalanceByAddress(String networkUrl, String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+
+Get blance of the ethereum wallet from the networkUrl set by caller. Maybe test network url of ethereum.    
+Similar to **`getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to get ethereum wallet blance. It can be null, if user want to get balance from the main network of ethereum.|
+| address | String | The ETH account address of one ethereum wallet exist on the phone. |
+| tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
+| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+||void||
+
+#### **transferEthereum**
+**`public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
+
+Transfer ethereum between ETH account of token account by ethereum mainnet url https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| accountAddress | String | The address start with 0x of ethereum wallet account. |
+| tokenAddress | String | The address start with 0x of ethereum token. |
+| password | String | The password of the ethereum wallet. |
+| destinationAddress| String | The address start with 0x of reveiver's ethereum wallet. |
+| amount | double | The amount you want to transfer. |
+| gasPrice | double | The transfer gas price which can get from the network or set by yourself. Unit is Gwei here.|
+| gasLimit | long | The maximum gas volume for this transaction set by user.|
+| remark | String | Remark string for this transacation set by user.|
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | Return the transaction hash if successed, otherwise null.|
+
+#### **transferEthereum**
+**`public String transferEthereum(String networkUrl, String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
+
+Transfer ethereum between ETH account of token account by the networkUrl.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to transfer ethereum. It can be null, if user want to transfer from the main network of ethereum.|
+| accountAddress | String | The address start with 0x of ethereum wallet account. |
+| tokenAddress | String | The address start with 0x of ethereum token. |
+| password | String | The password of the ethereum wallet. |
+| destinationAddress| String | The address start with 0x of reveiver's ethereum wallet. |
+| amount | double | The amount you want to transfer. |
+| gasPrice | double | The transfer gas price which can get from the network or set by yourself. Unit is Gwei here.|
+| gasLimit | long | The maximum gas volume for this transaction set by user.|
+| remark | String | Remark string for this transacation set by user.|
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | Return the transaction hash if successed, otherwise null.|
+
+#### **getEthereumTransactionByHash**
+**`public String getEthereumTransactionByHash(String transactionHash)`**    
+Return json string of response class `Transaction` getting from main net url by the transactionHash.     
+This function better call in new Thread.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| transactionHash | String  | Hex string start with 0x of one transaction on ethereum. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+| | String | json string of response class `Transaction`. |
 
 #### **decryptMnemonics**
 
@@ -173,6 +250,19 @@ To decrypt the given mnemonics.
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | | String | String of decrypted private key. |
+
+#### **isValidAddress**
+Validate the wallet address for different chain type.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String  | The wallet address. |
+| chainType | String | Chain path supported by brahma os, defined in `WalletManager`. such as `WALLET_CHAIN_TYPE_BTC, WALLET_CHAIN_TYPE_ETH`.  |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+| | boolean | True means the address string is valid, otherwise is invalid. |
+
 
 
 # 2. Account Library
