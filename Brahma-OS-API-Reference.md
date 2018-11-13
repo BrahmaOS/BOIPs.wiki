@@ -9,7 +9,7 @@
 #### **createWallet**
  
 Create wallet for every chain path supported by brahma os. In this way, we will save keyStore and the encrypted mnemonics.    
-This function better call in new Thread.
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -23,7 +23,7 @@ This function better call in new Thread.
 #### **createEthereumWallet**
   
 Create ethereum wallet with name and password. In this way, we will save keyStore and the encrypted mnemonics.    
-This function better call in new Thread.
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -75,7 +75,7 @@ Update the wallet's avatar.
 #### **updateEthereumWalletPassword**
  
 Update the Ethereum wallet's password.    
-This function better call in new Thread.
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -90,7 +90,7 @@ This function better call in new Thread.
 #### **importEthereumWallet**
 
 Import Ethereum wallet by private key or mnemonics or keyStore string. In this way, we will save keyStore string.    
-This function better call in new Thread.
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -106,10 +106,6 @@ This function better call in new Thread.
 #### **getAllWallets**
 
 Get the imformations list of all wallets which have been created or imported.
-
-| Param | Type | Description |
-|:-------:|:-------:|:-------:|
-|   |   |  |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -137,7 +133,7 @@ Get the wallet's imformation by the wallet's address.
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
-|| `WalletData`| The information object of the found wallet., Maybe null if not exits.|
+|| `WalletData`| The information object of the found wallet. It can be null if not exits.|
 
 #### **getEthereumBalanceByAddress**
 **`public void getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
@@ -157,8 +153,8 @@ Get blance of the ethereum wallet from the default url:  https://mainnet.infura.
 #### **getEthereumBalanceByAddress**
 **`public void getEthereumBalanceByAddress(String networkUrl, String address, String tokenAddress, OnETHBlanceGetListener listener)`**
 
-Get blance of the ethereum wallet from the networkUrl set by caller. Maybe test network url of ethereum.    
-Similar to **`getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+Get blance of the ethereum wallet from the networkUrl set by caller. It could be **TEST** network url of ethereum.    
+Similar to `getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -171,10 +167,36 @@ Similar to **`getEthereumBalanceByAddress(String address, String tokenAddress, O
 |:-------:|:-------:|:------:|
 ||void||
 
+#### **getEthereumGasPrice**
+**`public String getEthereumGasPrice()`**
+
+Get ethereum gas price which returned with the unit "`GWEI`" from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Return | Type | Description |
+|:-------:|:-------:|:-------:|
+| | String | The gas price got from the network with unit "`GWEI`"|
+
+#### **getEthereumGasPrice**
+**`public String getEthereumGasPrice(String networkUrl)`**
+
+Get ethereum gas price which returned with the unit "`GWEI`" from the network Url set by caller. It could be **TEST** network url of ethereum.    
+Similar to `public String getEthereumGasPrice()`.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to get ethereum gas price. It can be null, if user want to get from the main network of ethereum. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:-------:|
+| | String | The gas price got from the network with unit "`GWEI`"|
+
 #### **transferEthereum**
 **`public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
 
-Transfer ethereum between ETH account of token account by ethereum mainnet url https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+Transfer ethereum between ETH account of token account by ethereum mainnet url https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -194,7 +216,9 @@ Transfer ethereum between ETH account of token account by ethereum mainnet url h
 #### **transferEthereum**
 **`public String transferEthereum(String networkUrl, String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
 
-Transfer ethereum between ETH account of token account by the networkUrl.
+Transfer ethereum between ETH account of token account by the networkUrl. It could be **TEST** network url of ethereum.    
+Similar to `public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`    
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -215,7 +239,7 @@ Transfer ethereum between ETH account of token account by the networkUrl.
 #### **getEthereumTransactionByHash**
 **`public String getEthereumTransactionByHash(String transactionHash)`**    
 Return json string of response class `Transaction` getting from main net url by the transactionHash.     
-This function better call in new Thread.
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
