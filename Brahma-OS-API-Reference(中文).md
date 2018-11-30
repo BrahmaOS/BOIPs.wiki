@@ -340,9 +340,9 @@ Validate the wallet address for different chain type.
 
 - *onNext*
 
-callback to client when upload file occur some information.
+当上传文件从服务端返回信息提供给回调者。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | status | String | callback to client when upload file to smart contract  |
 
