@@ -303,38 +303,37 @@ Validate the wallet address for different chain type.
 
 #### **addFile** ####
 
-client call the function to add file to DSN，callback to client when scuess, faliure and other status。
-
-| Param | Type | Description |
+客户端可以调用此函数添加文件到DSN中，回调给客户端成功，失败，进度和其他状态信息。
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| path | String | (Required) Absolute path of file that will be stored to DSN. |
-| password | String | (Option) Password for encrypt the file. Do not encrypt if null.|
-| AddFileCallbackListener | AddFileCallbackListener | callback to client when scuess,faliure, process and other status |
+| path | String |（要求）将被存到DSN中文件的绝对路径。|
+| password | String |（可选项）使用系统私钥加密文件时候用户帐号密码，如果为空则不需要加密。|
+| AddFileCallbackListener | AddFileCallbackListener | 返回成功，处理进度和其他状态信息给客户端。|
 
 ##### **AddFileCallbackListener** #####
 
 - *onUploadProcess*
 
-callback  rate of progress to client when upload file 。​
+当调用AddFile上传文件时，返回进度和文件的上传比例。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| filesize | long | the file size .unit is byte. |
-| uploadsize | long | file has upload size.unit is byte.|
+| filesize | long | 文件的大小，单位是 byte. |
+| uploadsize | long | 文件已经上传的大小.单位是 byte.|
 
 - *onCompleted*
 
-callback to client when upload file has complete.
+当上传文件完成后，返回给客户端状态。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | String | if file has upload to smart contract,callback to client|
+| status | String | 如果文件的元信息已经上传到智能合约中，回调给客户端|
 
 - *OnError*
 
-callback to client when upload file occur error。
+当上传文件产生错误时候返回给客户端。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | status | String | an error occurred when upload file to smart contract.callback to client |
 
