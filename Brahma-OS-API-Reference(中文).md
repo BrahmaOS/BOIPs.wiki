@@ -304,6 +304,7 @@ Validate the wallet address for different chain type.
 #### **addFile** ####
 
 客户端可以调用此函数添加文件到DSN中，回调给客户端成功，失败，进度和其他状态信息。
+
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | path | String |（要求）将被存到DSN中文件的绝对路径。|
@@ -335,7 +336,7 @@ Validate the wallet address for different chain type.
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | String | an error occurred when upload file to smart contract.callback to client |
+| status | String | 当上传文件到智能合约中发生错误，回调给客户端。|
 
 - *onNext*
 
