@@ -1,295 +1,292 @@
 # 1. Wallet Library
-
-**Wallet** SDK 库封装于 Framework 中，为开发者提供了丰富的接入以太坊和比特币区块链网络的 API。
+Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以太坊和比特币区块链网络的 API。
 
 ## *1.1 brahmaos.app.WalletManager*
 
 **WalletManager** 提供了创建、备份、导入等等涉及到比特币和以太坊钱包的大部分管理功能。
 
-### **1.1.1 Public Methods**
+### **1.1.1 公共方法**
 
 #### **createWallet**
- 
-Create wallet for every chain path supported by brahma os. In this way, we will save keyStore and the encrypted mnemonics.    
-<font color="#FF0000">This function better call in new Thread.</font>
 
-| Param | Type | Description |
+为brahama系统支持的所有区块链分别创建一个钱包。我们会将钱包数据保存在`WalletData`类中。        
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| name | String | Wallet name. |
-| password | String | Password for encrypt mnemonics that generate ethereum keyStore. |
+| name | String | 钱包名称。 |
+| password | String | 用户密码，用于加密助记词、加密私钥以及生成以太坊钱包的助记词。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||List<`WalletData`>|The List of Ethereum wallet information created for each chain path supported by brahma os. |
+||List<`WalletData`>| 为brahama系统支持的区块链创建的所有钱包信息对象列表。 |
 
 #### **createEthereumWallet**
   
-Create ethereum wallet with name and password. In this way, we will save keyStore and the encrypted mnemonics.    
-<font color="#FF0000">This function better call in new Thread.</font>
+创建以太坊钱包。我们会将钱包数据保存在`WalletData`类中。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| name | String | Wallet name. |
-| password | String | Password for encrypt mnemonics and generate ethereum keyStore. |
+| name | String | 钱包名称。 |
+| password | String | 用户密码，用于加密助记词、加密私钥以及生成以太坊钱包的助记词。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||WalletData|Information about the created Ethereum wallet. |
+||WalletData|所创建的以太坊钱包的信息对象。 |
 
 #### **deleteWalletByAddress**
 
-Delete wallet with wallet address if it exists on the phone.
+删除指定钱包地址的钱包信息。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | Address of the wallet which wants to be deleted from the phone. |
+| address | String | 以太坊钱包地址（0x开头的。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||int|Returns error code defines in `WalletManager`. |
+||int|定义在`WalletManager`中的错误码。 |
 
 #### **updateWalletNameForAddress**
 
-Update the wallet's name.
+更新指定地址钱包的名称。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| newName | String | String of the new name. |
-| address | String | Address of the wallet which wants to be updated. |
+| newName | String | 新名称的字串。 |
+| address | String | 以太坊钱包地址（0x开头的）。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||int|Returns error code defines in WalletManager. |
+||int|定义在`WalletManager`中的错误码。 |
 
 #### **updateWalletAvatarForAddress**
 
-Update the wallet's avatar.
+更新指定地址钱包的头像。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| newAvatar | String | Path of the new avatar. |
-| address | String | Address of the wallet which wants to be updated. |
+| newAvatar | String | 新头像的路径。 |
+| address | String | 以太坊钱包地址（0x开头的）。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||int|Returns error code defines in WalletManager. |
+||int|定义在`WalletManager`中的错误码。 |
 
 #### **updateEthereumWalletPassword**
  
-Update the Ethereum wallet's password.    
-<font color="#FF0000">This function better call in new Thread.</font>
+更新指定地址以太坊钱包的密码。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | Address of the wallet which wants to be updated. |
-| oldPassword | String | Old password used to verify the wallet. |
-| newPassword | String | New password used to regenerate the wallet's keyStore. |
+| address | String | 以太坊钱包地址（0x开头的）。 |
+| oldPassword | String | 该钱包的旧密码。 |
+| newPassword | String | 该钱包的新密码。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||int|Returns error code defines in `WalletManager`. |
+||int|定义在`WalletManager`中的错误码。 |
 
 #### **importEthereumWallet**
 
-Import Ethereum wallet by private key or mnemonics or keyStore string. In this way, we will save keyStore string.    
-<font color="#FF0000">This function better call in new Thread.</font>
+导入钱包的方法，以太坊钱包支持私钥、助剂词或者keyStore导入。导入的钱包信息保存在`WalletData`类中。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| name | String | Wallet name. |
-| password | String | Password to generate ethereum keyStore. |
-| data | String | Private key or mnemonics or keyStore string to generate wallet. |
-| dataType | int | Point the way to import ethereume wallet,  defined in `WalletManager`, such as `IMPORT_BY_PRIVATE_KEY, IMPORT_BY_MNEMONICS, IMPORT_BY_KEYSTORE`. |
+| name | String | 钱包的名称。 |
+| password | String | 私钥或助剂词导入时密码可以是新定义的；keystore导入时需要输入对应的正确密码。 |
+| data | String | 对应的私钥字串，或助剂词字串，或keystore字串。 |
+| dataType | int | 该参数指出是哪种类型的导入方式，整数值定义在`WalletManager`，如下：`IMPORT_BY_PRIVATE_KEY, IMPORT_BY_MNEMONICS, IMPORT_BY_KEYSTORE`. |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||WalletData|Information about the imported Ethereum wallet. |
+||WalletData| 返回导入成功的钱包的信息类。 |
 
 #### **getAllWallets**
 
-Get the imformations list of all wallets which have been created or imported.
-
-| Return | Type | Description |
+获取`WalletManager`中管理的所有的钱包的信息。    
+无参数。    
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||List<`WalletData`>|The imformations list of all wallets which have been created or imported.|
+||List<`WalletData`>| 钱包信息类的列表。|
 
 #### **getWalletsForChainType**
 
-Get the imformations list of given chain type wallets which have been created or imported.
+获取`WalletManager`中管理的指定区块链类型的钱包信息。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| chainType | String  | Chain path supported by brahma os, defined in `WalletManager`. such as `WALLET_CHAIN_TYPE_BTC, WALLET_CHAIN_TYPE_ETH`.  |
+| chainType | String  | 指定brahma系统中支持的区块链钱包的类型，定义在 `WalletManager`，如下：`WALLET_CHAIN_TYPE_BTC, WALLET_CHAIN_TYPE_ETH`.  |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||List<`WalletData`>|The imformations list of given chain type wallets which have been created or imported. Maybe null if wallets with this chain type do not exist now. |
+||List<`WalletData`>| 获取到的钱包信息类的列表。 |
 
 #### **getWalletDataByAddress**
 
-Get the wallet's imformation by the wallet's address.
+获取指定钱包地址的钱包信息。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | String of the wallet's address.|
+| address | String | 以太坊钱包地址（0x开头）。|
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-|| `WalletData`| The information object of the found wallet. It can be null if not exits.|
+|| `WalletData`| 获取到的钱包信息，如果不存在则为null。|
 
 #### **getEthereumBalanceByAddress**
 **`public void getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
 
-Get blance of the ethereum wallet from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+获取以太坊钱包指定地址的钱包余额。默认从主网获取：  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | The ETH account address of one ethereum wallet exist on the phone. |
-| tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
-| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
+| address | String | 系统中的某个以太坊钱包的地址（0x开头）。|
+| tokenAddress | String | 想要获取的Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。 |
+| listener | IOnETHBlanceGetListener | 回调函数用来监听从网络返回的钱包余额。|
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 | |void| |
 
 #### **getEthereumBalanceByAddress**
 **`public void getEthereumBalanceByAddress(String networkUrl, String address, String tokenAddress, OnETHBlanceGetListener listener)`**
 
-Get blance of the ethereum wallet from the networkUrl set by caller. It could be **TEST** network url of ethereum.    
-Similar to `getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`
+获取以太坊钱包指定地址的钱包余额。从参数`networkUrl`指定的网络中获取。    
+和函数 `getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`相似。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| networkUrl | String | User can set test network url to get ethereum wallet blance. It can be null, if user want to get balance from the main network of ethereum.|
-| address | String | The ETH account address of one ethereum wallet exist on the phone. |
-| tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
-| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取以太坊钱包余额。|
+| address | String | 系统中的某个以太坊钱包的地址（0x开头）。|
+| tokenAddress | String | 想要获取的Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。|
+| listener | IOnETHBlanceGetListener | 回调函数用来监听从网络返回的钱包余额。|
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-||void||
+| |void| |
 
 #### **getEthereumGasPrice**
 **`public String getEthereumGasPrice()`**
 
-Get ethereum gas price which returned with the unit "`GWEI`" from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
-<font color="#FF0000">This function better call in new Thread.</font>
+获取以太坊交易的gas值，返回值单位是"`GWEI`"。默认从主网获取： https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| | String | The gas price got from the network with unit "`GWEI`"|
+| | String | 从网络上获取的当前交易gas，单位是"`GWEI`"。|
 
 #### **getEthereumGasPrice**
 **`public String getEthereumGasPrice(String networkUrl)`**
 
-Get ethereum gas price which returned with the unit "`GWEI`" from the network Url set by caller. It could be **TEST** network url of ethereum.    
-Similar to `public String getEthereumGasPrice()`.    
-<font color="#FF0000">This function better call in new Thread.</font>
+获取以太坊交易的gas值，返回值单位是"`GWEI`"。从参数`networkUrl`指定的网络中获取。    
+和函数`public String getEthereumGasPrice()`相似。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| networkUrl | String | User can set test network url to get ethereum gas price. It can be null, if user want to get from the main network of ethereum. |
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取交易gas。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| | String | The gas price got from the network with unit "`GWEI`"|
+| | String | 从网络上获取的当前交易gas，单位是"`GWEI`"。|
 
 #### **transferEthereum**
 **`public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
 
-Transfer ethereum between ETH account of token account by ethereum mainnet url https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
-<font color="#FF0000">This function better call in new Thread.</font>
+以太坊钱包交易，在主网上进行： https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| accountAddress | String | The address start with 0x of ethereum wallet account. |
-| tokenAddress | String | The address start with 0x of ethereum token. |
-| password | String | The password of the ethereum wallet. |
-| destinationAddress| String | The address start with 0x of reveiver's ethereum wallet. |
-| amount | double | The amount you want to transfer. |
-| gasPrice | double | The transfer gas price which can get from the network or set by yourself. Unit is Gwei here.|
-| gasLimit | long | The maximum gas volume for this transaction set by user.|
-| remark | String | Remark string for this transacation set by user.|
+| accountAddress | String | 以太坊钱包地址（0x开头）。|
+| tokenAddress | String | Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。|
+| password | String | 转账的以太坊钱包的密码。 |
+| destinationAddress| String | 接收方的以太坊钱包地址（0x开头）。|
+| amount | double | 转账的金额。 |
+| gasPrice | double | 以太坊钱包交易的gas值，单位是`Gwei`。可以从网络获取，也可以用户传入自定义的。|
+| gasLimit | long | 用户设定的最大交易gas值。|
+| remark | String | 交易备注。|
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-|| String | Return the transaction hash if successed, otherwise null.|
+|| String | 如果交易成功则返回交易hash字串，如果交易失败则返回空值。|
 
 #### **transferEthereum**
 **`public String transferEthereum(String networkUrl, String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`**
 
-Transfer ethereum between ETH account of token account by the networkUrl. It could be **TEST** network url of ethereum.    
-Similar to `public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`    
-<font color="#FF0000">This function better call in new Thread.</font>
+以太坊钱包交易，在参数`networkUrl`指定的网络中进行。    
+和函数`public String transferEthereum(String accountAddress, String tokenAddress, String password, String destinationAddress, double amount, double gasPrice, long gasLimit, String remark)`相似。    
+<font color="#FF0000">此函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| networkUrl | String | User can set test network url to transfer ethereum. It can be null, if user want to transfer from the main network of ethereum.|
-| accountAddress | String | The address start with 0x of ethereum wallet account. |
-| tokenAddress | String | The address start with 0x of ethereum token. |
-| password | String | The password of the ethereum wallet. |
-| destinationAddress| String | The address start with 0x of reveiver's ethereum wallet. |
-| amount | double | The amount you want to transfer. |
-| gasPrice | double | The transfer gas price which can get from the network or set by yourself. Unit is Gwei here.|
-| gasLimit | long | The maximum gas volume for this transaction set by user.|
-| remark | String | Remark string for this transacation set by user.|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取以太坊钱包余额。|
+| accountAddress | String | 以太坊钱包地址（0x开头）。|
+| tokenAddress | String | Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。|
+| password | String | 转账的以太坊钱包的密码。 |
+| destinationAddress| String | 接收方的以太坊钱包地址（0x开头）。|
+| amount | double | 转账的金额。 |
+| gasPrice | double | 以太坊钱包交易的gas值，单位是`Gwei`。可以从网络获取，也可以用户传入自定义的。|
+| gasLimit | long | 用户设定的最大交易gas值。|
+| remark | String | 交易备注。|
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-|| String | Return the transaction hash if successed, otherwise null.|
+|| String | 如果交易成功则返回交易hash字串，如果交易失败则返回空值。|
 
 #### **getEthereumTransactionByHash**
 **`public String getEthereumTransactionByHash(String transactionHash)`**    
-Return json string of response class `Transaction` getting from main net url by the transactionHash.     
-<font color="#FF0000">This function better call in new Thread.</font>
+从网络获取该笔交易的详情，返回的是`Transaction`类对应的json字串，默认从主网获取。     
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| transactionHash | String  | Hex string start with 0x of one transaction on ethereum. |
+| transactionHash | String  | 以太坊交易hash。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| | String | json string of response class `Transaction`. |
+| | String | `Transaction`类对应的json字串 |
 
 #### **decryptMnemonics**
 
-To decrypt the given mnemonics.
+用于解密用钱包密码对称加密的助剂词。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| mnemonicHexStr | String  | Hex string of encrypted mnemonics without prefix 0x. |
-| password | String | Used to decrypted the given mnemonics crypto string. |
+| mnemonicHexStr | String  | 待解密的加密助剂词字串。 |
+| password | String | 用于解密的密码，是该钱包对应的密码。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| | String | String of decrypted mnemonics. |
+| | String | 解密后的助剂词明文。 |
 
 #### **decryptPrivateKey**
 
-To decrypt the given mnemonics.
+用于解密用钱包密码对称加密的私钥。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| privateKeyHexStr | String  | Hex string of encrypted private key without prefix 0x. |
-| password | String | Used to decrypted the given private key crypto string. |
+| privateKeyHexStr | String  | 待解密的加密私钥字串。 |
+| password | String | 用于解密的密码，是该钱包对应的密码。 |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| | String | String of decrypted private key. |
+| | String | 解密后的私钥明文。 |
 
 #### **isValidAddress**
-Validate the wallet address for different chain type.
+验证密码是否有效。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String  | The wallet address. |
-| chainType | String | Chain path supported by brahma os, defined in `WalletManager`. such as `WALLET_CHAIN_TYPE_BTC, WALLET_CHAIN_TYPE_ETH`.  |
+| address | String  | 以太坊钱包地止（0x开头）。 |
+| chainType | String | 指定brahma系统中支持的区块链钱包的类型，定义在 `WalletManager`，如下：`WALLET_CHAIN_TYPE_BTC, WALLET_CHAIN_TYPE_ETH`.  |
 
-| Return | Type | Description |
+| 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| | boolean | True means the address string is valid, otherwise is invalid. |
-
-
+| | boolean | true表示密码有效；false表示密码无效。 |
 
 # 2. Account Library
 
