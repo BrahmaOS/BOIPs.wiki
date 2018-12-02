@@ -107,7 +107,8 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 #### **getAllWallets**
 
 获取`WalletManager`中管理的所有的钱包的信息。    
-无参数。    
+无参数。
+
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 ||List<`WalletData`>| 钱包信息类的列表。|
