@@ -342,85 +342,85 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | String | callback to client when upload file to smart contract  |
+| status | String |当上传文件元信息到智能合约中返回给调用客户端上传状态。|
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+当AddFile调用完成成功或失败返回给客户端。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | boolean | the callback completed has success or failure |
-| resultMap | Map | callback file detailed information to clien |
+| status | boolean | 回调给客户端成功或者失败。 |
+| resultMap | Map | 回调给调用的客户端详细的信息。|
 
 #### **getFile** ####
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| cid | String | (Required) CID of file that will be restored from DSN. |
-| password | String | (Option) Password for decrypt the file. Do not decrypt if null. |
-| GetFileCallbackListener | Callback | callback to client when scuess,falure,process and other status |
+| cid | String | (必须) 文件的CID来自存储在DSN上的信息。 |
+| password | String | (可选) 用户密码，是否对文件进行私钥加密，如果为空则不需要加密。|
+| GetFileCallbackListener | Callback | 回调给客户端当成功，失败或者其他状态信息。|
 
 ##### **GetFileCallbackListener** #####
 
-- *onUploadProcess*
+- *onGetFileProcess*
 
-callback  rate of progress to client when upload file 。
+回调给客户端当前文件下载的进度。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| filesize | long | the file size .unit is byte. |
-| uploadsize | long | file has upload size.unit is byte.|
+| filesize | long | 文件的大小，单位为byte |
+| uploadsize | long | 文件已经下载的大小，单位为byte.|
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+当getFile调用完成成功或失败返回给客户端。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | boolean | the callback completed has success or failure |
+| status | boolean | 回调给客户端成功或者失败状态信息|
 
 #### **listFiles** ####
 
-Load the list of files under the default account.
+下载默认Brahma OS账户下文件信息列表。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| cid | String | (Required) CID of directory that will be loaded from blockchain. |
-| page | Integer | (Option) Paging loading's page number,the default is 0 |
-| count | Integer | (Option) paging loading's file number, the default is 20 |
-| ListFileCallbackListener |Callback| callback to client when get file metaobject from smart constarts |
+| cid | String | (必须) 从智能合约上下载给定CID的目录列表 |
+| page | Integer | (可选) 加载的页号,默认是0 |
+| count | Integer | (可选) 加载文件元信息数目, 默认是 20 |
+| ListFileCallbackListener |Callback|从默认Brahma OS账户下文件信息列表回调给调用者|
 
 ##### **ListFileCallbackListener** #####
 
 - *onCompleted*
 
-callback to client when get file metaobject from smart constarts 。
+回调给客户端调用listFile是否成功或者失败。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | String | callback to client when get file metaobject from smart constarts|
+| status | String |回调给客户端调用listFile是否成功或者失败。|
 
 - *OnError*
 
-callback error information to client when get file metaobject from smart constarts。
+当从智能合约中下载文件的元信息，是否有错误回调给调用的客户端。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | String | an error occurred when upload file to smart contract.callback to client |
+| status | String | 当从智能合约中下载文件的元信息，是否有错误回调给调用的客户端。 |
 
 - *onNext*
 
-callback DSNMateObjectData to client when get file mateobject from smart constarts
+当通过默认Brahma OS从智能合约中下载文件的元信息回调给调用者。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| mateObjectData | DSNMateObjectData | callback DSNMateObjectData to client  |
+| mateObjectData | DSNMateObjectData | 当通过默认Brahma OS从智能合约中下载文件的元信息回调给调用者。 |
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+当listFile调用完成成功或失败返回给客户端。
 
-| Param | Type | Description |
+| 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| status | boolean | the callback completed has success or failure |​
+| status | boolean | 当llistFile调用完成成功或失败返回给客户端。 |​
