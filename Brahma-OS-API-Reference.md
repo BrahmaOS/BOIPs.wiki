@@ -34,13 +34,42 @@ Create ethereum wallet with name and password. In this way, we will save keyStor
 |:-------:|:-------:|:------:|
 ||WalletData|Information about the created Ethereum wallet. |
 
-#### **deleteWalletByAddress**
-
-Delete wallet with wallet address if it exists on the phone.
+#### **createBitcoinWallet**
+  
+Create bitcoin wallet with name and password. It will broadcast download progress of chain blocks with actions `BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS, BrahmaIntent.ACTION_START_DOWNLOAD, BrahmaIntent.ACTION_DONE_DOWNLOAD` to the GUI.    
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| address | String | Address of the wallet which wants to be deleted from the phone. |
+| name | String | Wallet name. |
+| password | String | Password for encrypt mnemonics. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| WalletData | Information about the created bitcoin wallet. |
+
+#### **checkPasswordForWallet**
+
+Validate the password of the exist wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| walletData | WalletData | Wallet information which should be exist in the system. |
+| password | String | The password set for this wallet. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| boolean | true means password is right, false means faild to validate. |
+
+#### **deleteWalletByAddress**
+
+Delete wallet with wallet address if it exists on the phone. Default wallet can not be deleted.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Ethereum wallet address should be start with prefix 0x, and bitcoin wallet should be base-58 encoded String representation of the main address. |
+| password | String | Password used to validate the wallet. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -53,7 +82,7 @@ Update the wallet's name.
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | newName | String | String of the new name. |
-| address | String | Address of the wallet which wants to be updated. |
+| address | String | Ethereum wallet address should be start with prefix 0x, and bitcoin wallet should be base-58 encoded String representation of the main address. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -66,22 +95,22 @@ Update the wallet's avatar.
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | newAvatar | String | Path of the new avatar. |
-| address | String | Address of the wallet which wants to be updated. |
+| address | String | Ethereum wallet address should be start with prefix 0x, and bitcoin wallet should be base-58 encoded String representation of the main address. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 ||int|Returns error code defines in WalletManager. |
 
-#### **updateEthereumWalletPassword**
+#### **updateWalletPasswordForAddress**
  
-Update the Ethereum wallet's password.    
+Update the wallet's password.    
 <font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| address | String | Address of the wallet which wants to be updated. |
+| address | String | Ethereum wallet address should be start with prefix 0x, and bitcoin wallet should be base-58 encoded String representation of the main address |
 | oldPassword | String | Old password used to verify the wallet. |
-| newPassword | String | New password used to regenerate the wallet's keyStore. |
+| newPassword | String | New password used to regenerate the wallet's keyStore for ethereum and encrypt the mnemonics of the new `WalletData` . |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -89,7 +118,7 @@ Update the Ethereum wallet's password.
 
 #### **importEthereumWallet**
 
-Import Ethereum wallet by private key or mnemonics or keyStore string. In this way, we will save keyStore string.    
+Import Ethereum wallet by private key or mnemonics or keyStore string.        
 <font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
@@ -102,6 +131,48 @@ Import Ethereum wallet by private key or mnemonics or keyStore string. In this w
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 ||WalletData|Information about the imported Ethereum wallet. |
+
+#### **importBitcoinWallet**
+
+Import bitcoin wallet. For now we only support import by mnemonics. It will broadcast download progress of chain blocks with actions `BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS, BrahmaIntent.ACTION_START_DOWNLOAD, BrahmaIntent.ACTION_DONE_DOWNLOAD` to the GUI.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| name | String | Wallet name. |
+| password | String | Password for the wallet. |
+| data | String | The mnemonics string to generate wallet. |
+| dataType | int | We only support import by `IMPORT_BY_MNEMONICS` defined in `WalletManager`. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+||WalletData| Information about the imported bitcoin wallet. |
+
+#### **exportEthereumWalletPrivateKey**
+
+Export the ethereum wallet's private key string.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Ethereum wallet address which should be start with prefix 0x. |
+| password | String | The right password of this wallet. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | Return the private key string got by this ethereum wallet's keystore and the right password. If return null, means there is error. |
+
+#### **checkBitcoinDoneDownloaded**
+
+Used to check whether has done downloaded the chain blocks for bitcoin.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Bitcoin wallet's address which should be base-58 encoded String representation of the main address. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| boolean | true means has done downloaded, false means has not done. |
 
 #### **getAllWallets**
 
@@ -129,32 +200,33 @@ Get the wallet's imformation by the wallet's address.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| address | String | String of the wallet's address.|
+| address | String | Ethereum wallet address should be start with prefix 0x, and bitcoin wallet should be base-58 encoded String representation of the main address. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 || `WalletData`| The information object of the found wallet. It can be null if not exits.|
 
-#### **getEthereumBalanceByAddress**
-**`public void getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+#### **getEthereumBalanceStringByAddress**
+**`public void getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
 
-Get blance of the ethereum wallet from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+Get blance of the ethereum wallet from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
 | address | String | The ETH account address of one ethereum wallet exist on the phone. |
 | tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
-| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | |void| |
 
-#### **getEthereumBalanceByAddress**
-**`public void getEthereumBalanceByAddress(String networkUrl, String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+#### **getEthereumBalanceStringByAddress**
+**`public void getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
 
 Get blance of the ethereum wallet from the networkUrl set by caller. It could be **TEST** network url of ethereum.    
-Similar to `getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`
+Similar to `getEthereumBalanceStringByAddress(String address, String tokenAddress)`    
+<font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -248,6 +320,35 @@ Return json string of response class `Transaction` getting from main net url by 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | | String | json string of response class `Transaction`. |
+
+#### **getBitcoinBalance**
+
+Get the number of Satoshis of this monetary value.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String  | It should be base-58 encoded String representation of the main address of bitcoin wallet. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+| | long | the number of Satoshis of this monetary value. |
+
+#### **transferBitcoin**
+
+Transfer bitcoins bｅｔｗｅｅｎ bitcoin wallets. It will broadcast `BrahmaIntent.ACTION_TRANSACTION_BROADCAST_COMPLETE` and `BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED` to GUI.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String  | It should be base-58 encoded String representation of the main address of bitcoin wallet. |
+| receiveAddress | String  | The receive address of one bitcoin wallet. |
+| password | String | Used to validate the sender wallet. |
+| amount | double | Number of **BTC** of the transfer amount. |
+| fee | long | Number of Satoshi per byte of the transfer fee. |
+| remark | String | Remark for the transaction. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | The hash string of this transaction. |
 
 #### **decryptMnemonics**
 
