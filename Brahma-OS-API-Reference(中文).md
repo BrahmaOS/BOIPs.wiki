@@ -29,19 +29,48 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | name | String | 钱包名称。 |
-| password | String | 用户密码，用于加密助记词、加密私钥以及生成以太坊钱包的助记词。 |
+| password | String | 用户密码，用于生成keystore以及加密助记词。 |
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 ||WalletData|所创建的以太坊钱包的信息对象。 |
 
-#### **deleteWalletByAddress**
-
-删除指定钱包地址的钱包信息。
+#### **createBitcoinWallet**
+  
+创建比特币钱包。我们会将钱包数据保存在`WalletData`类中。会发送关于同步链区块的进度的广播，给需要的应用更新界面：`BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS, BrahmaIntent.ACTION_START_DOWNLOAD, BrahmaIntent.ACTION_DONE_DOWNLOAD`    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | 以太坊钱包地址（0x开头的。 |
+| name | String | 钱包名称。 |
+| password | String | 用户密码，用于加密助记词。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+||WalletData|所创建的比特币钱包的信息对象。 |
+
+#### **checkPasswordForWallet**
+
+验证钱包密码是否正确。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| walletData | WalletData | 钱包信息类对象。|
+| password | String | 对应的钱包密码。|
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| boolean | true表示密码正确，false表示验证失败。 |
+
+#### **deleteWalletByAddress**
+
+删除指定钱包地址的钱包信息。默认钱包不能被删除。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 以太坊钱包地址是（0x)开头的，　比特币钱包地址是符合base-58格式的。 |
+| password | String | 钱包的密码。 |
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
@@ -54,7 +83,7 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | newName | String | 新名称的字串。 |
-| address | String | 以太坊钱包地址（0x开头的）。 |
+| address | String | 以太坊钱包地址是（0x)开头的，　比特币钱包地址是符合base-58格式的。 |
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
@@ -73,14 +102,14 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 |:-------:|:-------:|:------:|
 ||int|定义在`WalletManager`中的错误码。 |
 
-#### **updateEthereumWalletPassword**
+#### **updateWalletPasswordForAddress**
  
-更新指定地址以太坊钱包的密码。    
+更新指定地址钱包的密码。    
 <font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | 以太坊钱包地址（0x开头的）。 |
+| address | String | 以太坊钱包地址是（0x)开头的，　比特币钱包地址是符合base-58格式的。|
 | oldPassword | String | 该钱包的旧密码。 |
 | newPassword | String | 该钱包的新密码。 |
 
@@ -90,7 +119,7 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 #### **importEthereumWallet**
 
-导入钱包的方法，以太坊钱包支持私钥、助剂词或者keyStore导入。导入的钱包信息保存在`WalletData`类中。    
+导入以太坊钱包的方法，以太坊钱包支持私钥、助剂词或者keyStore导入。导入的钱包信息保存在`WalletData`类中。    
 <font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
 | 参数 | 类型 | 描述 |
@@ -103,6 +132,48 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 ||WalletData| 返回导入成功的钱包的信息类。 |
+
+#### **importBitcoinWallet**
+
+导入比特币钱包，目前仅支持助剂词导入。导入的钱包信息保存在`WalletData`类中。会发送关于同步链区块的进度的广播，给需要的应用更新界面：`BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED, BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS, BrahmaIntent.ACTION_START_DOWNLOAD, BrahmaIntent.ACTION_DONE_DOWNLOAD`    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| name | String | 钱包的名称。 |
+| password | String |　设置钱包的密码。 |
+| data | String | 助剂词字串。 |
+| dataType | int | 该参数指出是哪种类型的导入方式，整数值定义在`WalletManager`，目前仅支持`IMPORT_BY_MNEMONICS`. |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+||WalletData| 返回导入成功的钱包的信息类。 |
+
+#### **exportEthereumWalletPrivateKey**
+
+导出以太坊钱包的私钥字串。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 以太坊钱包地址是（0x)开头的。 |
+| password | String | 钱包的密码，用于根据现有的keystore文件生成私钥。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| String | 如果密码正确则返回获取到的私钥，如有任何错误则返回nｕｌｌ。 |
+
+#### **checkBitcoinDoneDownloaded**
+
+用于判断该钱包是否已经下载完成链上区块。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| boolean | 返回true表示下载完成，否则表示未完成。 |
 
 #### **getAllWallets**
 
@@ -131,32 +202,33 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
-| address | String | 以太坊钱包地址（0x开头）。|
+| address | String | 以太坊钱包地址（0x开头），比特币钱包是满足base-58加密格式的钱包主地址。|
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 || `WalletData`| 获取到的钱包信息，如果不存在则为null。|
 
-#### **getEthereumBalanceByAddress**
-**`public void getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+#### **getEthereumBalanceStringByAddress**
+**`public void getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
 
-获取以太坊钱包指定地址的钱包余额。默认从主网获取：  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.
+获取以太坊钱包指定地址的钱包余额。默认从主网获取：  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.   
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
 | address | String | 系统中的某个以太坊钱包的地址（0x开头）。|
 | tokenAddress | String | 想要获取的Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。 |
-| listener | IOnETHBlanceGetListener | 回调函数用来监听从网络返回的钱包余额。|
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 | |void| |
 
-#### **getEthereumBalanceByAddress**
-**`public void getEthereumBalanceByAddress(String networkUrl, String address, String tokenAddress, OnETHBlanceGetListener listener)`**
+#### **getEthereumBalanceStringByAddress**
+**`public void getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
 
 获取以太坊钱包指定地址的钱包余额。从参数`networkUrl`指定的网络中获取。    
-和函数 `getEthereumBalanceByAddress(String address, String tokenAddress, OnETHBlanceGetListener listener)`相似。
+和函数 `getEthereumBalanceStringByAddress(String address, String tokenAddress)`相似。   
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
 
 | 参数 | 类型 | 描述 |
 |:-------:|:-------:|:-------:|
@@ -250,6 +322,35 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 | | String | `Transaction`类对应的json字串 |
+
+#### **getBitcoinBalance**
+
+获取当前比特币钱包的余额，返回值的单位是Satoshis。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String  | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+| | long | 钱包余额，单位是Satoshis。 |
+
+#### **transferBitcoin**
+
+比特币钱包的交易函数，过程不同阶段会发送系统广播`BrahmaIntent.ACTION_TRANSACTION_BROADCAST_COMPLETE`和 `BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED`给需要的应用更新界面。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String  | 满足base-58加密格式的比特币钱包主地址。 |
+| receiveAddress | String  | 比特币钱包收款地址。 |
+| password | String | 用于验证密码是否正确。 |
+| amount | double | 交易金额，单位是**BTC**。　|
+| fee | long | 每字节的交易费用，单位是Satoshi。　|
+| remark | String | 交易备注信息。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| String | 该笔交易对应的hash字串。|
 
 #### **decryptMnemonics**
 
