@@ -207,7 +207,7 @@ Get the wallet's imformation by the wallet's address.
 || `WalletData`| The information object of the found wallet. It can be null if not exits.|
 
 #### **getEthereumBalanceStringByAddress**
-**`public void getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
+**`public String getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
 
 Get blance of the ethereum wallet from the default url:  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.    
 <font color="#FF0000">This function better call in new Thread.</font>
@@ -219,10 +219,10 @@ Get blance of the ethereum wallet from the default url:  https://mainnet.infura.
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
-| |void| |
+| |String| the String value of `wei` of the balance. If null, means failed to get the balance. |
 
 #### **getEthereumBalanceStringByAddress**
-**`public void getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
+**`public String getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
 
 Get blance of the ethereum wallet from the networkUrl set by caller. It could be **TEST** network url of ethereum.    
 Similar to `getEthereumBalanceStringByAddress(String address, String tokenAddress)`    
@@ -236,7 +236,7 @@ Similar to `getEthereumBalanceStringByAddress(String address, String tokenAddres
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
-||void||
+| |String| the String value of `wei` of the balance. If null, means failed to get the balance. |
 
 #### **getEthereumGasPrice**
 **`public String getEthereumGasPrice()`**
@@ -331,6 +331,18 @@ Get the number of Satoshis of this monetary value.
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | | long | the number of Satoshis of this monetary value. |
+
+#### **getBitcoinPendingTxAmount**
+
+Get the number of Satoshis of this bitcoin wallet's pending value.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String  | It should be base-58 encoded String representation of the main address of bitcoin wallet. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+| | long | the number of Satoshis of this bitcoin wallet's pending value. |
 
 #### **transferBitcoin**
 
