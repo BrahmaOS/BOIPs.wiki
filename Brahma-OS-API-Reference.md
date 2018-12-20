@@ -233,7 +233,6 @@ Similar to `getEthereumBalanceStringByAddress(String address, String tokenAddres
 | networkUrl | String | User can set test network url to get ethereum wallet blance. It can be null, if user want to get balance from the main network of ethereum.|
 | address | String | The ETH account address of one ethereum wallet exist on the phone. |
 | tokenAddress | String | The token address of one ethereum wallet exist on the phone. It can be null, if transfer ETH account. |
-| listener | IOnETHBlanceGetListener | Callback object used to send the result to the caller of this function. |
 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
@@ -349,6 +348,18 @@ Transfer bitcoins bｅｔｗｅｅｎ bitcoin wallets. It will broadcast `Brahma
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 || String | The hash string of this transaction. |
+
+#### **getBitcoinTransactionsByTime**
+
+To get the transaction details list by time for one Bitcoin wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String  | It should be base-58 encoded String representation of the main address of bitcoin wallet. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| List<`TransactionDetails`> | List of transaction details. `TransactionDetails` is custom designed data class contains the detail information of each bitcoin transaction. |
 
 #### **decryptMnemonics**
 
