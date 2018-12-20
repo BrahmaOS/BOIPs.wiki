@@ -209,7 +209,7 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 || `WalletData`| 获取到的钱包信息，如果不存在则为null。|
 
 #### **getEthereumBalanceStringByAddress**
-**`public void getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
+**`public String getEthereumBalanceStringByAddress(String address, String tokenAddress)`**
 
 获取以太坊钱包指定地址的钱包余额。默认从主网获取：  https://mainnet.infura.io/Gy3Csyt4bzKIGsctm3g0.   
 <font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
@@ -221,10 +221,10 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| |void| |
+| |String| 单位为`wei`的钱包余额，如果为null，则表示获取余额失败。|
 
 #### **getEthereumBalanceStringByAddress**
-**`public void getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
+**`public String getEthereumBalanceStringByAddress(String networkUrl, String address, String tokenAddress)`**
 
 获取以太坊钱包指定地址的钱包余额。从参数`networkUrl`指定的网络中获取。    
 和函数 `getEthereumBalanceStringByAddress(String address, String tokenAddress)`相似。   
@@ -235,11 +235,10 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取以太坊钱包余额。|
 | address | String | 系统中的某个以太坊钱包的地址（0x开头）。|
 | tokenAddress | String | 想要获取的Token的地址，如果为空，则获取以太币余额；如果不为空，则获取Token余额。|
-| listener | IOnETHBlanceGetListener | 回调函数用来监听从网络返回的钱包余额。|
 
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
-| |void| |
+| |String| 单位为`wei`的钱包余额，如果为null，则表示获取余额失败。|
 
 #### **getEthereumGasPrice**
 **`public String getEthereumGasPrice()`**
@@ -335,6 +334,18 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 |:-------:|:-------:|:------:|
 | | long | 钱包余额，单位是Satoshis。 |
 
+#### **getBitcoinPendingTxAmount**
+
+获取当前比特币钱包pending的金额，返回值的单位是Satoshis。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String  | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+| | long | 比特币钱包pending的金额，单位是Satoshis。 |
+
 #### **transferBitcoin**
 
 比特币钱包的交易函数，过程不同阶段会发送系统广播`BrahmaIntent.ACTION_TRANSACTION_BROADCAST_COMPLETE`和 `BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED`给需要的应用更新界面。
@@ -351,6 +362,18 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 || String | 该笔交易对应的hash字串。|
+
+#### **getBitcoinTransactionsByTime**
+
+获取指定比特币钱包的交易详情列表。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String  | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| List<`TransactionDetails`> |交易详情列表。 `TransactionDetails`是自定义的数据类，用于记录比特币交易详情。 |
 
 #### **decryptMnemonics**
 
