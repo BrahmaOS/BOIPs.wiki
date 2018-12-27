@@ -163,6 +163,54 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 |:-------:|:-------:|:------:|
 || String | 如果密码正确则返回获取到的私钥，如有任何错误则返回nｕｌｌ。 |
 
+#### **getBitcoinPrivateKeysCount**
+
+获取比特币钱包当前所有私钥个数。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| int | 返回私钥个数，如果钱包信息在系统中查不到，则返回-1。 |
+
+#### **getBitcoinLastBlockSeenHeight**
+
+获取比特币钱包已下载的最新区块的高度。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| int | 返回已下载的最新区块的高度，如果钱包信息在系统中查不到，则返回-1。 |
+
+#### **getBitcoinLastBlockSeenTime**
+
+获取比特币钱包已下载的最新区块的时间。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| String | 已下载的最新区块的时间，如果出现错误，则返回ｎｕｌｌ。 |
+
+#### **getBitcoinCurrentReceiveAddress**
+
+获取比特币钱包的当前收款地址。
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| address | String | 满足base-58加密格式的比特币钱包主地址。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+|| String | 返回比特币钱包当前收快地址的base58加密格式的字串。 |
+
 #### **checkBitcoinDoneDownloaded**
 
 用于判断该钱包是否已经下载完成链上区块。
@@ -412,6 +460,65 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 | 返回值 | 类型 | 描述 |
 |:-------:|:-------:|:------:|
 | | boolean | true表示密码有效；false表示密码无效。 |
+
+
+### **1.1.２ Public Broadcasts**
+
+#### **brahmaos.content.BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE**
+该广播在比特币钱包的WalletAppKit创建后发送。
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | 传递对应比的特币钱包的钱包文件名称。 |
+
+#### **BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED**
+该广播在比特币钱包开始下载区块链信息的时候发送。    
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | 传递对应的比特币钱包的钱包文件名称。 |
+| BrahmaIntent.EXTRA_PEER | String | 传递`org.bitcoinj.core.Peer`的字串内容。 |
+| BrahmaIntent.EXTRA_BLOCKS_LEFT | int | 传递剩余要下载区块的数目。 |
+
+#### **BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS**
+该钱包在比特币钱包下载区块信息有进度更新的时候发送。   
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | 传递对应的比特币钱包的钱包文件名称。|
+| BrahmaIntent.EXTRA_PCT | double | 传递下载比特币区块链区块信息进度的大概百分比。 |
+| BrahmaIntent.EXTRA_BLOCKS_SO_FAR | int | 传递目前为止剩余要下载的区块数目。 |
+| BrahmaIntent.EXTRA_DATE_STRING | String | 传递当前最新下载的区块信息的时间。 |
+
+#### **BrahmaIntent.ACTION_START_DOWNLOAD**
+该广播在比特币区块链区块信息下载初始化后发送。
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | 传递对应的比特币钱包的钱包文件名称。 |
+| BrahmaIntent.EXTRA_BLOCKS | int | 传递要下载的区块的总数据。 |
+
+#### **BrahmaIntent.ACTION_DONE_DOWNLOAD**
+该广播在比特币钱包下载完当前区块链上所有区块信息后发送。
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | 传递对应的比特币钱包的钱包文件名称。 |
+
+#### **BrahmaIntent.ACTION_TRANSACTION_BROADCAST_COMPLETE**
+该广播在发送交易后比特币钱包发生改变后发送，此时数据会被快速保存。
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_TRANSACTION_HASH | String | 传递该笔交易的ｈａｓｈ字串。　|
+
+#### **BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED**
+该广播在该笔交易在区块链上有确认区块时发送，当有六个以上区块确认后就不会在发送该广播。
+
+| Extra | 数据类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_TRANSACTION_HASH | String | 传递该笔交易的ｈａｓｈ字串。　|
+| BrahmaIntent.EXTRA_DEPTH_IN_BLOCKS | int | 传递最新确认该笔交易的区块个数。|
 
 # 2. Account Library
 
