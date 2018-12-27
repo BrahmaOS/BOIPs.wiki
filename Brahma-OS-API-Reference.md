@@ -484,7 +484,7 @@ Send when download progress of the Bitcoin wallet is made.
 |:-------:|:-------:|:-------:|
 | BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
 | BrahmaIntent.EXTRA_PCT | double | The percentage of chain downloaded, estimated. |
-| BrahmaIntent.EXTRA_BLOCKS_SO_FAR | int | The downloaded blocks count so far. |
+| BrahmaIntent.EXTRA_BLOCKS_SO_FAR | int | The blocks count remain downloading so far. |
 | BrahmaIntent.EXTRA_DATE_STRING | String | The date string of the last block downloaded. |
 
 #### **BrahmaIntent.ACTION_START_DOWNLOAD**
@@ -510,7 +510,7 @@ Send when the Bitcoin wallet has changed, it'll get auto saved shortly or when t
 | BrahmaIntent.EXTRA_TRANSACTION_HASH | String | The transaction hash string.|
 
 #### **BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED**
-Send when there are confirm blocks for this Bitcoin transaction.
+Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 | Extra | Type | Description |
 |:-------:|:-------:|:-------:|
