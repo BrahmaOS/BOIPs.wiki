@@ -162,6 +162,54 @@ Export the ethereum wallet's private key string.
 |:-------:|:-------:|:------:|
 || String | Return the private key string got by this ethereum wallet's keystore and the right password. If return null, means there is error. |
 
+#### **getBitcoinPrivateKeysCount**
+
+Used to get the total private keys count of this bitcoin wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Bitcoin wallet's address which should be base-58 encoded String representation of the main address. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| int | The count of private keys, and -1 means has error such as wallet not exist or fail to get kit etc. |
+
+#### **getBitcoinLastBlockSeenHeight**
+
+Used to get the last block seen height of this bitcoin wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Bitcoin wallet's address which should be base-58 encoded String representation of the main address. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| int | The height of the last seen block, and -1 means has error such as wallet not exist or fail to get kit etc. |
+
+#### **getBitcoinLastBlockSeenTime**
+
+Used to get the string value of last block seen time of this bitcoin wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Bitcoin wallet's address which should be base-58 encoded String representation of the main address. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | The time string value of the last seen block, and null means error. |
+
+#### **getBitcoinCurrentReceiveAddress**
+
+Used to get the current receive address of this bitcoin wallet.
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| address | String | Bitcoin wallet's address which should be base-58 encoded String representation of the main address. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| String | The base58 string of current receive address of the bitcoin wallet. |
+
 #### **checkBitcoinDoneDownloaded**
 
 Used to check whether has done downloaded the chain blocks for bitcoin.
@@ -411,7 +459,63 @@ Validate the wallet address for different chain type.
 |:-------:|:-------:|:------:|
 | | boolean | True means the address string is valid, otherwise is invalid. |
 
+### **1.1.２ Public Broadcasts**
 
+#### **brahmaos.content.BrahmaIntent.ACTION_WALLETAPPKIT_SETUP_COMPLETE**
+This action means WalletAppKit of the Bitcoin wallet has setup completed.
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
+
+#### **BrahmaIntent.ACTION_CHAIN_DOWNLOAD_STARTED**
+Send when the Bitcoin wallet starts chain downloading.    
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
+| BrahmaIntent.EXTRA_PEER | String | The string value of `org.bitcoinj.core.Peer`. |
+| BrahmaIntent.EXTRA_BLOCKS_LEFT | int | The remain blocks count need to download. |
+
+#### **BrahmaIntent.ACTION_CHAIN_DOWNLOAD_PROGRESS**
+Send when download progress of the Bitcoin wallet is made.   
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
+| BrahmaIntent.EXTRA_PCT | double | The percentage of chain downloaded, estimated. |
+| BrahmaIntent.EXTRA_BLOCKS_SO_FAR | int | The downloaded blocks count so far. |
+| BrahmaIntent.EXTRA_DATE_STRING | String | The date string of the last block downloaded. |
+
+#### **BrahmaIntent.ACTION_START_DOWNLOAD**
+Send when chain download is initiated.
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
+| BrahmaIntent.EXTRA_BLOCKS | int | The number of blocks to download, estimated. |
+
+#### **BrahmaIntent.ACTION_DONE_DOWNLOAD**
+Send when chain download has been done.
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_WALLET_FILE_NAME | String | The wallet file name of the bitcoin wallet which has been setting up. |
+
+#### **BrahmaIntent.ACTION_TRANSACTION_BROADCAST_COMPLETE**
+Send when the Bitcoin wallet has changed, it'll get auto saved shortly or when the app shuts down.
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_TRANSACTION_HASH | String | The transaction hash string.|
+
+#### **BrahmaIntent.ACTION_TRANSACTION_CONFIDENCE_CHANGED**
+Send when there are confirm blocks for this Bitcoin transaction.
+
+| Extra | Type | Description |
+|:-------:|:-------:|:-------:|
+| BrahmaIntent.EXTRA_TRANSACTION_HASH | String | The transaction hash string.|
+| BrahmaIntent.EXTRA_DEPTH_IN_BLOCKS | int | The count of confirmed blocks for this transaction.|
 
 # 2. Account Library
 
