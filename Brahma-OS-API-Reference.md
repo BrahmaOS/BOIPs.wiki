@@ -521,7 +521,7 @@ Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 # 3. DSN Library
 
-## *3.1 brahmaos.app.DSNManager*
+## *3.1 brahmaos.app.DSNManagerController*
 
 ### **3.1.1 Public Methods**
 
@@ -641,7 +641,7 @@ callback DSNMateObjectData to client when get file mateobject from smart constar
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
-| mateObjectData | DSNMateObjectData | callback DSNMateObjectData to client  |
+| json | String | callback json String to client  |
 
 - *onCallbackCompleted*
 
