@@ -526,7 +526,7 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 **DSN** SDK 封装于 Framework 层中，为开发者提供了接入 IPFS 等去中心化存储网络的 API。
 
-## *3.1 brahmaos.app.DSNManager
+## *3.1 brahmaos.app.DSNManager*
 
 ### **3.1.1 Public Methods**
 
