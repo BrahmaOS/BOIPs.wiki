@@ -527,7 +527,7 @@ Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 #### **getDSNManagerStatus**
 
-client can call the function to get IPFS service status,if the IPFS service is not start,can start the service 
+Client can call the function to get IPFS service status,if the IPFS service is not start,can start the service 
 according settings 
 
 | Return | Type | Description |
@@ -540,7 +540,7 @@ according settings
 
 #### **addFile** ####
 
-client call the function to add file to DSN，callback to client when scuess, faliure and other status。
+Client call the function to add file to DSN，callback to client when scuess, faliure and other status。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -552,7 +552,7 @@ client call the function to add file to DSN，callback to client when scuess, fa
 
 - *onUploadProcess*
 
-callback  rate of progress to client when upload file 。​
+Callback  rate of progress to client when upload file 。​
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -561,7 +561,7 @@ callback  rate of progress to client when upload file 。​
 
 - *onCompleted*
 
-callback to client when upload file has complete.
+Callback to client when upload file has complete.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -569,7 +569,7 @@ callback to client when upload file has complete.
 
 - *OnError*
 
-callback to client when upload file occur error。
+Callback to client when upload file occur error。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -577,7 +577,7 @@ callback to client when upload file occur error。
 
 - *onNext*
 
-callback to client when upload file occur some information.
+Callback to client when upload file occur some information.
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -585,7 +585,7 @@ callback to client when upload file occur some information.
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+Callback status to client when success or failure。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -604,7 +604,7 @@ callback status to client when success or failure。
 
 - *onUploadProcess*
 
-callback  rate of progress to client when upload file 。
+Callback  rate of progress to client when upload file 。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -613,7 +613,7 @@ callback  rate of progress to client when upload file 。
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+Callback status to client when success or failure。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -634,7 +634,7 @@ Load the list of files under the default account.
 
 - *onCompleted*
 
-callback to client when get file metaobject from smart constarts 。
+Callback to client when get file metaobject from smart constarts 。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -642,7 +642,7 @@ callback to client when get file metaobject from smart constarts 。
 
 - *OnError*
 
-callback error information to client when get file metaobject from smart constarts。
+Callback error information to client when get file metaobject from smart constarts。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -650,7 +650,7 @@ callback error information to client when get file metaobject from smart constar
 
 - *onNext*
 
-callback DSNMateObjectData to client when get file mateobject from smart constarts
+Callback DSNMateObjectData to client when get file mateobject from smart constarts
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
@@ -658,7 +658,7 @@ callback DSNMateObjectData to client when get file mateobject from smart constar
 
 - *onCallbackCompleted*
 
-callback status to client when success or failure。
+Callback status to client when success or failure。
 
 | Param | Type | Description |
 |:-------:|:-------:|:-------:|
