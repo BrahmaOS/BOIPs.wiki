@@ -519,11 +519,24 @@ Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 # 2. Account Library
 
-# 3. DSN Library
+# 3. DSN Library** ####
 
-## *3.1 brahmaos.app.DSNManagerController*
+## *3.1 brahmaos.app.DSNManager*
 
 ### **3.1.1 Public Methods**
+
+#### **getDSNManagerStatus
+
+client can call the function to get IPFS service status,if the IPFS service is not start,can start the service 
+according settings 
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+|| int | 0  the IPFS service is close, 1 the IPFS service is open |
+
+## *3.2 brahmaos.app.DSNManagerController*
+
+### **3.2.1 Public Methods**
 
 #### **addFile** ####
 
