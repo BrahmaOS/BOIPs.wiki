@@ -519,7 +519,7 @@ Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 # 2. Account Library
 
-# 3. DSN Library** ####
+# 3. DSN Library
 
 ## *3.1 brahmaos.app.DSNManager*
 
