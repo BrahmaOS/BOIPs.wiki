@@ -526,9 +526,21 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 
 **DSN** SDK 封装于 Framework 层中，为开发者提供了接入 IPFS 等去中心化存储网络的 API。
 
-## *3.1 brahmaos.app.DSNManagerController*
+## *3.1 brahmaos.app.DSNManager
 
 ### **3.1.1 Public Methods**
+
+#### **getDSNManagerStatus** ####
+
+客户端可以调用此接口函数获得DSN的状态，回调给客户端是否开启IPFS服务，未开启则需要手动在Settings开启。
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+| | int | 0 表示IPFS服务关闭状态；1 表示IPFS服务开启状态。 |
+
+## *3.2 brahmaos.app.DSNManagerController*
+
+### **3.2.1 Public Methods**
 
 #### **addFile** ####
 
