@@ -525,7 +525,7 @@ Send when there are confirm blocks within 6 for this Bitcoin transaction.
 
 ### **3.1.1 Public Methods**
 
-#### **getDSNManagerStatus
+#### **getDSNManagerStatus**
 
 client can call the function to get IPFS service status,if the IPFS service is not start,can start the service 
 according settings 
