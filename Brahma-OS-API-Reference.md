@@ -357,7 +357,7 @@ Similar to `public String transferEthereum(String accountAddress, String tokenAd
 
 #### **getEthereumTransactionByHash**
 **`public String getEthereumTransactionByHash(String transactionHash)`**    
-Return json string of response class `Transaction` getting from main net url by the transactionHash.     
+Return json string of response class `Transaction` getting from main net url by the transactionHash.    
 <font color="#FF0000">This function better call in new Thread.</font>
 
 | Param | Type | Description |
@@ -367,6 +367,164 @@ Return json string of response class `Transaction` getting from main net url by 
 | Return | Type | Description |
 |:-------:|:-------:|:------:|
 | | String | json string of response class `Transaction`. |
+|| String | Return the transaction hash if successed, otherwise null.|
+
+#### **getEthereumTransactionByHash**
+**`public String getEthereumTransactionByHash(String networkUrl, String transactionHash)`**    
+Return json string of response class `Transaction` getting from the network url by the transactionHash. It could be **TEST** network url of ethereum.    
+Similar to `public String getEthereumTransactionByHash(String transactionHash)`    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to get transaction. It can be null, if user want to get transaction from the main network.|
+| transactionHash | String  | Hex string start with 0x of one transaction on ethereum. |
+
+| Return | Type | Description |
+|:-------:|:-------:|:------:|
+| | String | json string of response class `Transaction`. |
+
+#### **getExpectedRate**
+**`public List<String> getExpectedRate(String src, String dest)`**    
+Get the expected rate and slippage rate of exchanging form source to destination.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| src | String | the String value of source ERC20 token contract address. |
+| dest | String | the String value of destination ERC20 token contract address. |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| List<`String`> | the String value of 'wei' amount of expected exchange rate and slippage rate. |
+
+#### **getExpectedRate**
+**`public List<String> getExpectedRate(String networkUrl, String src, String dest)`**    
+Get the expected rate and slippage rate of exchanging form source to destination from the network url. It could be **TEST** network url of ethereum.    
+Similar to `public List<String> getExpectedRate(String src, String dest)`    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to get exchange rate. It can be null, if user want to get exchange from the main network.|
+| src | String | the String value of source ERC20 token contract address. |
+| dest | String | the String value of destination ERC20 token contract address. |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| List<`String`> | the String value of 'wei' amount of expected exchange rate and slippage rate. |
+
+#### **exchangeToken** 
+**`public String exchangeToken(String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`**    
+Used to exchange between tokens.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| src | String | the String value of source ERC20 token contract address |
+| dest | String | the String value of destination ERC20 token contract address |
+| amount | double | 'ether' amount of source ERC20 token |
+| walletAddress | String | the String value of recipient address for destination ERC20 token |
+| maxReceiveAmount | String | limit on the 'wei' amount of destination tokens |
+| minConversionRate | String | minimum conversion rate with unit 'wei'; trade is canceled if actual rate is lower
+| password | String | the password of the wallet |
+| gasPrice | double | 'gwei' amount of this transaction |
+| gasLimit | long | the limit 'wei' amount for this transaction |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the transaction hash of this exchange |
+
+#### **exchangeToken** 
+**`public String exchangeToken(String networkUrl, String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`**    
+Used to exchange between tokens on the network url. It could be **TEST** network url of ethereum.    
+Similar to `public String exchangeToken(String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to exchange token. It can be null, if user want to exchange on the main network.|
+| src | String | the String value of source ERC20 token contract address |
+| dest | String | the String value of destination ERC20 token contract address |
+| amount | double | 'ether' amount of source ERC20 token |
+| walletAddress | String | the String value of recipient address for destination ERC20 token |
+| maxReceiveAmount | String | limit on the 'wei' amount of destination tokens |
+| minConversionRate | String | minimum conversion rate with unit 'wei'; trade is canceled if actual rate is lower
+| password | String | the password of the wallet |
+| gasPrice | double | 'gwei' amount of this transaction |
+| gasLimit | long | the limit 'wei' amount for this transaction |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the transaction hash of this exchange |
+
+#### **approveKyberNetwork**
+**`public String approveKyberNetwork(String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`**    
+Used to approve the kyber network contract transfer value of 'ether' amount from the source token account. If source is ETH, no need to approve.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| src | String | the String value of source ERC20 token contract address |
+| amount | double | the 'ether' value of allowance |
+| walletAddress | String | the String value of recipient address for destination ERC20 token |
+| password | String | the password of this wallet |
+| gasPrice | double | 'gwei' amount of this transaction |
+| gasLimit | long | the limit 'wei' amount for this transaction |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the transaction hash of this approve transaction |
+
+#### **approveKyberNetwork**
+**`public String approveKyberNetwork(String networkUrl, String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`**    
+Used to approve the kyber network contract transfer value of 'ether' amount from the source token account on the network url. It could be **TEST** network url of ethereum. If source is ETH, no need to approve.    
+Similar to `public String approveKyberNetwork(String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to approve. It can be null, if user want to approve on the main network.|
+| src | String | the String value of source ERC20 token contract address |
+| amount | double | the 'ether' value of allowance |
+| walletAddress | String | the String value of recipient address for destination ERC20 token |
+| password | String | the password of this wallet |
+| gasPrice | double | 'gwei' amount of this transaction |
+| gasLimit | long | the limit 'wei' amount for this transaction |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the transaction hash of this approve transaction |
+
+#### **getContractAllowance**
+**`public String getContractAllowance(String walletAddress, String src)`**    
+Used to get the allowance of 'wei' amount of the source token contract.    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| walletAddress | String | the String value of wallet address for the ERC20 token |
+| src | String | the String value of source ERC20 token contract address |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the String value of 'wei' amount of allowance |
+
+#### **getContractAllowance**
+**`public String getContractAllowance(String networkUrl, String walletAddress, String src)`**    
+Used to get the allowance of 'wei' amount of the source token contract on the network url. It could be **TEST** network url of ethereum.    
+Similar to `public String getContractAllowance(String walletAddress, String src)`    
+<font color="#FF0000">This function better call in new Thread.</font>
+
+| Param | Type | Description |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | User can set test network url to get allowance. It can be null, if user want to get allowance on the main network.|
+| walletAddress | String | the String value of wallet address for the ERC20 token |
+| src | String | the String value of source ERC20 token contract address |
+
+| Return | Type | Description|
+|:-------:|:-------:|:-------:|
+|| String | the String value of 'wei' amount of allowance |
 
 #### **getBitcoinBalance**
 
