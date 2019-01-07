@@ -370,6 +370,162 @@ Wallet SDK 库封装于 Framework 中，为开发者提供了丰富的接入以�
 |:-------:|:-------:|:------:|
 | | String | `Transaction`类对应的json字串 |
 
+#### **getEthereumTransactionByHash**
+**`public String getEthereumTransactionByHash(String networkUrl, String transactionHash)`**    
+从networkUrl网络获取该笔交易的详情，返回的是`Transaction`类对应的json字串，如果networkUrl为空，则默认从主网获取。     
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取交易详情。|
+| transactionHash | String  | 以太坊交易hash。 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:------:|
+| | String | `Transaction`类对应的json字串 |
+
+#### **getExpectedRate**
+**`public List<String> getExpectedRate(String src, String dest)`**    
+获取以太坊代币间闪兑汇率。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| src | String | 源ERC20 token的合约地址 |
+| dest | String | 目标ERC20 token的合约地址 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| List<`String`> | 以'wei'为单位的闪兑汇率，包括预期汇率和滑动汇率 |
+
+#### **getExpectedRate**
+**`public List<String> getExpectedRate(String networkUrl, String src, String dest)`**    
+获取以太坊代币间在指定网络上的闪兑汇率。 可以指定测试网络。    
+和函数`public List<String> getExpectedRate(String src, String dest)`相似。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网获取汇率　|
+| src | String | 源ERC20 token的合约地址 |
+| dest | String | 目标ERC20 token的合约地址 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| List<`String`> | 以'wei'为单位的闪兑汇率，包括预期汇率和滑动汇率 |
+
+#### **exchangeToken** 
+**`public String exchangeToken(String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`**    
+用于将一种以太坊代币转换成另一种以太坊代币。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| src | String | 源ERC20 token的合约地址 |
+| dest | String | 目标ERC20 token的合约地址 |
+| amount | double | 要兑换的金额，单位是'ether' |
+| walletAddress | String | 该代币所属钱包的钱包地址 |
+| maxReceiveAmount | String | 可兑换成的目标代币的最大值，单位是'wei'　|
+| minConversionRate | String | 指定两种代币间兑换的最小汇率，单位是'wei'； 如果实际汇率更小，则取消兑换 |
+| password | String | 钱包的密码 |
+| gasPrice | double | 交易需要花费的ｇａｓ，单位是'gwei' |
+| gasLimit | long | 交易所能花费的最大gas，单位是'wei' |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 兑换交易的ｈａｓｈ字串 |
+
+#### **exchangeToken** 
+**`public String exchangeToken(String networkUrl, String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`**    
+用于将一种以太坊代币转换成另一种以太坊代币。可以在测试网络上进行。    
+和函数`public String exchangeToken(String src, String dest, double amount, String walletAddress, String maxReceiveAmount, String minConversionRate, String password, double gasPrice, long gasLimit)`相似。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认在以太坊主网上闪兑　|
+| src | String | 源ERC20 token的合约地址 |
+| dest | String | 目标ERC20 token的合约地址 |
+| amount | double | 要兑换的金额，单位是'ether' |
+| walletAddress | String | 该代币所属钱包的钱包地址 |
+| maxReceiveAmount | String | 可兑换成的目标代币的最大值，单位是'wei'　|
+| minConversionRate | String | 指定两种代币间兑换的最小汇率，单位是'wei'； 如果实际汇率更小，则取消兑换 |
+| password | String | 钱包的密码 |
+| gasPrice | double | 交易需要花费的ｇａｓ，单位是'gwei' |
+| gasLimit | long | 交易所能花费的最大gas，单位是'wei' |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 兑换交易的ｈａｓｈ字串 |
+
+#### **approveKyberNetwork**
+**`public String approveKyberNetwork(String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`**    
+用于设定当前账户向kyber network合约账户允许转账量值，单位是'ether'。如果是将ETH兑换成指定代币，则不需要调用该函数设置允许量值。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| src | String | 源ERC20 token的合约地址 |
+| amount | double | 要设置的允许金额，单位是'ether' |
+| walletAddress | String | 该代币所属钱包的钱包地址 |
+| password | String | 钱包密码 |
+| gasPrice | double | 交易需要花费的ｇａｓ，单位是'gwei' |
+| gasLimit | long | 交易所能花费的最大gas，单位是'wei' |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 该笔交易的hash |
+
+#### **approveKyberNetwork**
+**`public String approveKyberNetwork(String networkUrl, String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`**    
+用于设定当前账户向kyber network合约账户允许转账量值，单位是'ether'。可以在测试网络上进行。如果是将ETH兑换成指定代币，则不需要调用该函数设置允许量值。    
+和函数`public String approveKyberNetwork(String src, double amount, String walletAddress, String password, double gasPrice, long gasLimit)`相似。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认在以太坊主网上设置允许转账量值　|
+| src | String | 源ERC20 token的合约地址 |
+| amount | double | 要设置的允许金额，单位是'ether' |
+| walletAddress | String | 该代币所属钱包的钱包地址 |
+| password | String | 钱包密码 |
+| gasPrice | double | 交易需要花费的ｇａｓ，单位是'gwei' |
+| gasLimit | long | 交易所能花费的最大gas，单位是'wei' |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 该笔交易的hash |
+
+#### **getContractAllowance**
+**`public String getContractAllowance(String walletAddress, String src)`**    
+用于获取指定代币允许kyber network合约账户转账的量值，单位是'wei'。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| walletAddress | String | 源代码所属的钱包的地址 |
+| src | String | 源ERC20 token的合约地址 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 获取到的所允许的转账量值，单位是'wei' |
+
+#### **getContractAllowance**
+**`public String getContractAllowance(String networkUrl, String walletAddress, String src)`**    
+用于获取指定代币允许kyber network合约账户转账的量值，单位是'wei'。可以在测试网络上进行。    
+和函数`public String getContractAllowance(String walletAddress, String src)`相似。    
+<font color="#FF0000">该函数有耗时操作，需要在新线程中处理。</font>
+
+| 参数 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+| networkUrl | String | 此处可以输入测试网络便于调试。如果输空值，则会默认从以太坊主网上获取该Token的允许量值　|
+| walletAddress | String | 源代码所属的钱包的地址 |
+| src | String | 源ERC20 token的合约地址 |
+
+| 返回值 | 类型 | 描述 |
+|:-------:|:-------:|:-------:|
+|| String | 获取到的所允许的转账量值，单位是'wei' |
+
 #### **getBitcoinBalance**
 
 获取当前比特币钱包的余额，返回值的单位是Satoshis。
